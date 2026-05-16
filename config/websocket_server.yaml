@@ -1,0 +1,27 @@
+# WebSocket Server Configuration
+# 推送服务器配置文件
+
+server:
+  host: "localhost"
+  port: 8765
+  # 认证令牌（可选，设置为空则不启用认证）
+  auth_token: ""
+
+heartbeat:
+  # 心跳发送间隔（秒）
+  interval: 30.0
+  # 客户端心跳超时时间（秒）
+  timeout: 90.0
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 推送配置
+push:
+  # 最大队列长度
+  max_queue_size: 1000
+  # 消息重试次数
+  retry_count: 3
+  # 消息过期时间（秒）
+  message_ttl: 300

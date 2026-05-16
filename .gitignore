@@ -1,0 +1,41 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Testing
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Logs
+logs/
+*.log
+
+# Data
+data/*.csv
+data/*.json
+!data/.gitkeep
+
+# Node.js
+node_modules/
+dist/
+build/
+*.tgz
+
+# Misc
+*.tmp
+*.temp
+*.swp
+*.swo
+.DS_Store
+score.json

@@ -1,0 +1,2 @@
+[console_scripts]
+em-engine = core_engine.scripts.run_engine:main

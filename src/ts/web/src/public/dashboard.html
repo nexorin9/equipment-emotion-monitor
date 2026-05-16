@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>护士站大屏 - 设备心情指数监控</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">🫀 护士站大屏 - 设备心情指数监控</span>
+      <span class="navbar-text" id="currentTime"></span>
+    </div>
+  </nav>
+
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card stat-card normal">
+          <div class="card-body">
+            <h5 class="card-title">设备总数</h5>
+            <p class="card-text display-4" id="totalDevices">5</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card stat-card attention">
+          <div class="card-body">
+            <h5 class="card-title">关注</h5>
+            <p class="card-text display-4" id="attentionCount">1</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card stat-card warning">
+          <div class="card-body">
+            <h5 class="card-title">警告</h5>
+            <p class="card-text display-4" id="warningCount">1</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card stat-card urgent">
+          <div class="card-body">
+            <h5 class="card-title">紧急</h5>
+            <p class="card-text display-4" id="urgentCount">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-12">
+        <h3>设备心情指数仪表盘</h3>
+      </div>
+    </div>
+
+    <div class="row mt-3" id="deviceCards">
+      <!-- Device cards will be inserted here -->
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h5>实时预警信息</h5>
+          </div>
+          <div class="card-body">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>设备</th>
+                  <th>级别</th>
+                  <th>消息</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="alertsTable">
+                <tr>
+                  <td colspan="5" class="text-center text-muted">暂无预警信息</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Device Detail Modal -->
+  <div class="modal fade" id="deviceDetailModal" tabindex="-1" aria-labelledby="deviceDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deviceDetailModalLabel">设备详情</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="deviceDetailContent">
+            <h4 id="detailDeviceName">输液泵-01</h4>
+            <div class="emotion-gauge mb-3">
+              <canvas id="emotionGaugeChart"></canvas>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <h6>心情指数历史</h6>
+                <canvas id="emotionHistoryChart"></canvas>
+              </div>
+              <div class="col-md-6">
+                <h6>EWMA 控制图</h6>
+                <canvas id="ewmaChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

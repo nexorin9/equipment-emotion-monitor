@@ -1,0 +1,75 @@
+# 引擎配置 - equipment-emotion-monitor
+# 医疗设备心情指数监控引擎主配置
+
+engine:
+  name: "equipment-emotion-monitor"
+  version: "0.1.0"
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# 数据源配置
+data_sources:
+  - type: "csv"           # csv, stream, api
+    path: "data/"
+    pattern: "*_7days.csv"
+    update_interval: 60   # 秒
+
+  - type: "simulator"
+    enabled: true
+    devices:
+      - infusion_pump
+      - monitor
+      - anesthesia_machine
+
+# WebSocket 服务器配置
+websocket:
+  host: "0.0.0.0"
+  port: 8765
+  heartbeat_interval: 30
+  max_connections: 100
+
+# 预警配置
+alerts:
+  enabled: true
+  levels:
+    - name: "normal"
+      threshold: 0.0
+      color: "#00FF00"
+    - name: "concern"
+      threshold: -1.0
+      color: "#FFFF00"
+    - name: "warning"
+      threshold: -2.0
+      color: "#FFA500"
+    - name: "critical"
+      threshold: -3.0
+      color: "#FF0000"
+
+  escalation:
+    enabled: false
+    timeout_minutes: 30
+
+# 前驱检测配置
+precursor:
+  prediction_window: 5   # 分钟
+  lookback_period: 30    # 数据点
+  trend_threshold: 0.7   # 趋势置信度
+
+# 监控目标设备
+devices:
+  - id: "INF001"
+    type: "infusion_pump"
+    name: "输液泵-01"
+    location: "ICU-1床"
+    enabled: true
+
+  - id: "MON001"
+    type: "monitor"
+    name: "监护仪-01"
+    location: "ICU-2床"
+    enabled: true
+
+  - id: "ANE001"
+    type: "anesthesia_machine"
+    name: "麻醉机-01"
+    location: "手术室-1"
+    enabled: true

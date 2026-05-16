@@ -1,0 +1,20 @@
+infusion_pump:
+  target: 50.0
+  sigma: 5.0
+  lambda: 0.3
+  k: 3.0
+  name: "输液泵"
+
+monitor:
+  target: 75.0
+  sigma: 8.0
+  lambda: 0.3
+  k: 3.0
+  name: "监护仪"
+
+anesthesia_machine:
+  target: 60.0
+  sigma: 6.0
+  lambda: 0.3
+  k: 3.0
+  name: "麻醉机"

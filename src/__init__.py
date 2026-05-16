@@ -1,0 +1,1 @@
+# src package - contains Python modules for equipment-emotion-monitor

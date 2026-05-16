@@ -1,0 +1,53 @@
+# 数据源配置示例
+# 用于配置多源数据接入
+
+data_sources:
+  # CSV 数据源
+  - name: csv_infusion_pump
+    type: csv
+    enabled: true
+    config:
+      file_path: data/infusion_pump_INF001_7days.csv
+      device_id_col: device_id
+      timestamp_col: timestamp
+      value_cols:
+        - drip_rate
+        - remaining_volume
+        - pressure
+
+  - name: csv_monitor
+    type: csv
+    enabled: true
+    config:
+      file_path: data/monitor_MON001_7days.csv
+      device_id_col: device_id
+      timestamp_col: timestamp
+      value_cols:
+        - heart_rate
+        - spo2
+        - blood_pressure
+
+  # API 数据源
+  - name: api_server
+    type: api
+    enabled: false
+    config:
+      base_url: http://localhost:8080
+      api_key: ${API_KEY}
+      timeout: 30.0
+
+# 数据标准化配置
+normalizer:
+  custom_mapping:
+    deviceId: device_id
+    datetime: timestamp
+    reading: value
+
+# 数据缓存配置
+buffer:
+  max_size: 1000
+  window_seconds: 3600  # 1小时滑动窗口
+
+# 流式数据消费者配置
+stream:
+  buffer_size: 1000

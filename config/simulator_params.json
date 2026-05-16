@@ -1,0 +1,107 @@
+{
+  "infusion_pump": {
+    "device_type": "infusion_pump",
+    "device_name": "输液泵",
+    "sample_interval": 60,
+    "params": {
+      "drip_rate": {
+        "mean": 60,
+        "std": 5,
+        "period": 0,
+        "amplitude": 0,
+        "noise_level": 0.1
+      },
+      "remaining_volume": {
+        "mean": 500,
+        "std": 0,
+        "period": 0,
+        "amplitude": 0,
+        "noise_level": 0.05
+      },
+      "pressure": {
+        "mean": 150,
+        "std": 10,
+        "period": 300,
+        "amplitude": 20,
+        "noise_level": 0.15
+      }
+    }
+  },
+  "monitor": {
+    "device_type": "monitor",
+    "device_name": "监护仪",
+    "sample_interval": 30,
+    "params": {
+      "heart_rate": {
+        "mean": 75,
+        "std": 8,
+        "period": 60,
+        "amplitude": 5,
+        "noise_level": 0.1
+      },
+      "spo2": {
+        "mean": 98,
+        "std": 1,
+        "period": 0,
+        "amplitude": 0,
+        "noise_level": 0.02
+      },
+      "blood_pressure_sys": {
+        "mean": 120,
+        "std": 10,
+        "period": 600,
+        "amplitude": 8,
+        "noise_level": 0.08
+      },
+      "blood_pressure_dia": {
+        "mean": 80,
+        "std": 8,
+        "period": 600,
+        "amplitude": 5,
+        "noise_level": 0.08
+      },
+      "respiratory_rate": {
+        "mean": 18,
+        "std": 2,
+        "period": 120,
+        "amplitude": 1,
+        "noise_level": 0.1
+      }
+    }
+  },
+  "anesthesia_machine": {
+    "device_type": "anesthesia_machine",
+    "device_name": "麻醉机",
+    "sample_interval": 30,
+    "params": {
+      "airflow": {
+        "mean": 5,
+        "std": 0.5,
+        "period": 120,
+        "amplitude": 1,
+        "noise_level": 0.1
+      },
+      "pressure": {
+        "mean": 15,
+        "std": 2,
+        "period": 60,
+        "amplitude": 3,
+        "noise_level": 0.12
+      },
+      "oxygen_concentration": {
+        "mean": 50,
+        "std": 2,
+        "period": 0,
+        "amplitude": 0,
+        "noise_level": 0.03
+      },
+      "tidal_volume": {
+        "mean": 450,
+        "std": 30,
+        "period": 60,
+        "amplitude": 20,
+        "noise_level": 0.08
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "lambda": 0.3,
+  "control_limits": {
+    "ucl_multiplier": 3.0,
+    "lcl_multiplier": 3.0
+  },
+  "baseline": {
+    "min_data_points": 100,
+    "max_data_points": 1000,
+    "warm_up_periods": 20
+  },
+  "emotion_index": {
+    "range": [0, 100],
+    "baseline_value": 50,
+    "drift_weights": {
+      "slight": 0.1,
+      "moderate": 0.3,
+      "severe": 0.6,
+      "critical": 1.0
+    }
+  },
+  "precursor_detection": {
+    "enabled": true,
+    "prediction_window_minutes": 5,
+    "trend_analysis": {
+      "window_size": 10,
+      "slope_threshold": 0.5,
+      "acceleration_threshold": 0.3
+    },
+    "pattern_matching": {
+      "persistent_deviation_threshold": 0.8,
+      "oscillation_frequency_max": 5
+    },
+    "warning_thresholds": {
+      "normal": 0,
+      "concern": -1.0,
+      "warning": -2.0,
+      "critical": -3.0
+    }
+  },
+  "drift_detection": {
+    "min_points_for_detection": 5,
+    "recovery_threshold": 0.5,
+    "alert_cooldown_minutes": 10
+  }
+}
